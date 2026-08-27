@@ -3,6 +3,7 @@
 --wine-mid: #813D58;
 --wine-tint: #DFCFD5;
 --antique-bronze: #986822;
+--warm-sand: #F4C688;
 --sand-tint: #FBE8CF;
 --muted-sage: #8A9484;
 --deep-espresso: #3A2B2B;
@@ -11,12 +12,14 @@
 --stone-gray: #D8D1C7;
 --soft-ivory: #F5F3EF;
 --white: #FFFFFF;
+--black: #000000;
 
 /* CSS HSL */
 --dark-wine: hsla(336, 76%, 22%, 1);
 --wine-mid: hsla(336, 36%, 37%, 1);
 --wine-tint: hsla(337, 20%, 84%, 1);
 --antique-bronze: hsla(36, 63%, 36%, 1);
+--warm-sand: hsla(34, 83%, 75%, 1);
 --sand-tint: hsla(34, 85%, 90%, 1);
 --muted-sage: hsla(98, 7%, 55%, 1);
 --deep-espresso: hsla(0, 15%, 20%, 1);
@@ -25,12 +28,14 @@
 --stone-gray: hsla(35, 18%, 81%, 1);
 --soft-ivory: hsla(40, 23%, 95%, 1);
 --white: hsla(0, 0%, 100%, 1);
+--black: hsla(0, 0%, 0%, 1);
 
 /* SCSS HEX */
 $dark-wine: #610D2E;      // brand primary
 $wine-mid: #813D58;       // brand hover
 $wine-tint: #DFCFD5;      // brand tint, tags
 $antique-bronze: #986822; // accent, CTA
+$warm-sand: #F4C688;      // gradient top, artwork
 $sand-tint: #FBE8CF;      // accent tint
 $muted-sage: #8A9484;     // soft accent
 $deep-espresso: #3A2B2B;  // primary text
@@ -39,12 +44,14 @@ $silver: #999999;         // metadata, disabled
 $stone-gray: #D8D1C7;     // borders, dividers
 $soft-ivory: #F5F3EF;     // page background
 $white: #FFFFFF;          // surface
+$black: #000000;          // single-ink artwork
 
 /* SCSS HSL */
 $dark-wine: hsla(336, 76%, 22%, 1);
 $wine-mid: hsla(336, 36%, 37%, 1);
 $wine-tint: hsla(337, 20%, 84%, 1);
 $antique-bronze: hsla(36, 63%, 36%, 1);
+$warm-sand: hsla(34, 83%, 75%, 1);
 $sand-tint: hsla(34, 85%, 90%, 1);
 $muted-sage: hsla(98, 7%, 55%, 1);
 $deep-espresso: hsla(0, 15%, 20%, 1);
@@ -53,12 +60,14 @@ $silver: hsla(0, 0%, 60%, 1);
 $stone-gray: hsla(35, 18%, 81%, 1);
 $soft-ivory: hsla(40, 23%, 95%, 1);
 $white: hsla(0, 0%, 100%, 1);
+$black: hsla(0, 0%, 0%, 1);
 
 /* SCSS RGB */
 $dark-wine: rgba(97, 13, 46, 1);
 $wine-mid: rgba(129, 61, 88, 1);
 $wine-tint: rgba(223, 207, 213, 1);
 $antique-bronze: rgba(152, 104, 34, 1);
+$warm-sand: rgba(244, 198, 136, 1);
 $sand-tint: rgba(251, 232, 207, 1);
 $muted-sage: rgba(138, 148, 132, 1);
 $deep-espresso: rgba(58, 43, 43, 1);
@@ -67,3 +76,4 @@ $silver: rgba(153, 153, 153, 1);
 $stone-gray: rgba(216, 209, 199, 1);
 $soft-ivory: rgba(245, 243, 239, 1);
 $white: rgba(255, 255, 255, 1);
+$black: rgba(0, 0, 0, 1);

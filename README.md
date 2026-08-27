@@ -1,121 +1,154 @@
-# Real Estate & Wealth Building Institute — Brand Assets
+# Real Estate & Wealth Building Institute brand assets
 
-Logos, the product mark, color, type, and usage rules for the **Real Estate & Wealth Building Institute** (REWBI). Everything a partner, designer, or vendor needs to represent the brand correctly — without digging through the repo.
+Logos, the product mark, color, type, and usage rules for the Real Estate & Wealth Building Institute (REWBI). This is what a partner, designer, or vendor needs to use the brand correctly.
 
-> **Quick rules:** Always write the name as **Real Estate & Wealth Building Institute** or **REWBI**. Keep clear space around the mark, never recolor it, and never stretch or rotate it. Full rules are in [Usage](#usage).
-
-For a visual one-page overview, open [`Brand Guidelines.html`](/Brand%20Guidelines.html).
+Quick rules: write the name as **Real Estate & Wealth Building Institute** or **REWBI**. Keep clear space around the mark. Never recolor, stretch, or rotate it. The full rules are in [Usage](#usage).
 
 ---
 
 ## Logo
 
-The primary lockup pairs the skyline mark with the wordmark. Use the **horizontal** lockup by default; use the **vertical** lockup where width is tight (avatars, posters, signage).
+The primary lockup pairs the skyline mark with the wordmark. Use the horizontal lockup by default. Use the vertical lockup where width is tight, such as avatars, posters, and signage.
 
 | Version | Preview |
 |---|---|
-| Horizontal (default) | ![Horizontal](/logos/logo-horizontal.svg) |
-| Vertical | ![Vertical](/logos/logo-vertical.svg) |
+| Horizontal (default) | ![Horizontal](logos/logo-horizontal.png) |
+| Vertical | ![Vertical](logos/logo-vertical.png) |
 
-**Color treatments** — each lockup ships in five treatments under `logos/<treatment>/`:
+The default lockups sit at the root of [`logos/`](logos), as SVG for vector use and PNG for quick placement (an `@2x` PNG is there too). Five recolored treatments live in subfolders:
 
-| Treatment | Use it on |
-|---|---|
-| Default | Light / white backgrounds |
-| `all-white` | Dark, burgundy, gold, or photographic backgrounds (knockout) |
-| `all-black` | Single-color print, engraving, fax |
-| `inverse` | A brighter, higher-contrast cut for busy light backgrounds (keeps a dark wordmark) |
-| `on-burgundy` | Backgrounds at or near `#610D2E` |
-| `on-gold` | Backgrounds in the gold range |
+| Treatment | Path | Use it on |
+|---|---|---|
+| Default | [`logos/logo-horizontal.svg`](logos/logo-horizontal.svg) | Light and white backgrounds |
+| `all-white` | [`logos/all-white/`](logos/all-white) | Dark, burgundy, gold, or photographic backgrounds |
+| `all-black` | [`logos/all-black/`](logos/all-black) | Single-color print, engraving, stamping |
+| `inverse` | [`logos/inverse/`](logos/inverse) | Busy light backgrounds. Keeps a dark wordmark |
+| `on-burgundy` | [`logos/on-burgundy/`](logos/on-burgundy) | Backgrounds at or near `#610D2E` |
+| `on-gold` | [`logos/on-gold/`](logos/on-gold) | Backgrounds in the gold range |
 
-[Browse all logo files →](/logos)
+[Browse all logo files](logos)
 
 ---
 
-## Product Mark
+## Product mark
 
-The skyline monogram, used on its own where the full name already appears or space is tight — app icons, favicons, social avatars, watermarks.
+The skyline monogram, used on its own where the full name already appears or space is tight: app icons, favicons, social avatars, watermarks.
 
 | Version | Preview |
 |---|---|
-| Mark (svg) | ![Mark](/icons/icon.svg) |
-| Inverse (svg) | ![Inverse mark](/icons/icon-inverse.svg) |
-| 256px (png) | ![256](/icons/256x256.png "Product mark 256px") |
-| 128px (png) | ![128](/icons/128x128.png "Product mark 128px") |
-| 64px (png) | ![64](/icons/64x64.png "Product mark 64px") |
-| 32px (png) | ![32](/icons/32x32.png "Product mark 32px") |
-| 16px (png) | ![16](/icons/16x16.png "Product mark 16px") |
+| 256px | ![256](icons/256x256.png "Product mark 256px") |
+| 128px | ![128](icons/128x128.png "Product mark 128px") |
+| 64px | ![64](icons/64x64.png "Product mark 64px") |
+| 32px | ![32](icons/32x32.png "Product mark 32px") |
 
-PNGs are available at 16, 32, 48, 64, 128, 256, 512, 1024, and 2048px, plus `favicon.ico`.
-[View all sizes →](/icons)
+The vector master is [`icons/icon.svg`](icons/icon.svg), with one file per treatment: `icon-all-black.svg`, `icon-all-white.svg`, `icon-inverse.svg`, `icon-on-burgundy.svg`, `icon-on-gold.svg`.
+
+PNGs ship at 16, 32, 48, 64, 128, 256, 512, 1024, and 2048px. `favicon.ico` bundles 16, 24, 32, 48, and 64.
+[View all sizes](icons)
 
 ---
 
-## App Icon Build Variants
+## App icon build variants
 
-Ready-to-ship app-icon sets for iOS and Android, one per release channel, so testers can tell builds apart on the home screen. The mark sits on burgundy — gold gradient towers with a white skyline.
+App-icon sets for iOS and Android, one per release channel, so testers can tell builds apart on the home screen. The mark sits on burgundy with gold gradient towers and a white skyline.
 
 | Channel | Badge |
 |---|---|
 | `prod` | none |
-| `beta` | gold pill, burgundy label |
-| `dev`  | gold pill, burgundy label |
+| `beta` | gold pill reading BETA, burgundy text |
+| `dev` | gold pill reading DEV, burgundy text |
 
-- `build_variants/iOS/AppIcon-<channel>.appiconset/` — drops straight into Xcode `Assets.xcassets`.
-- `build_variants/Android/<channel>/` — editable layers (`foreground.svg`, `background.svg`, `monochrome.svg`) plus a ready-to-copy adaptive `res/` tree (mdpi → xxxhdpi).
+`build_variants/iOS/AppIcon-<channel>.appiconset/` drops straight into Xcode `Assets.xcassets`. `build_variants/Android/<channel>/` holds the adaptive layers (`foreground.svg`, `background.svg`, `monochrome.svg`) plus a `res/` tree from mdpi to xxxhdpi.
 
-Everything here is **generated** from `src/variants/on-burgundy/icon.svg` (mark) and `src/variants/all-white/icon.svg` (monochrome). To rebuild, run `./scripts/icongen.sh app-icons`.
+The badge is composited when the PNGs are rendered, so the layer SVGs are identical across all three channels. Only the rendered PNGs differ. Everything here is generated from `src/variants/on-burgundy/icon.svg` for the mark and `src/variants/all-white/icon.svg` for the monochrome layer. Rebuild with `./scripts/icongen.sh app-icons`.
 
-[Browse the sets →](/build_variants)
+[Browse the sets](build_variants)
 
 ---
 
-## Identity & Social
+## Print
 
-| Asset | Preview |
+Press-ready logo files live in [`print/`](print): six process-CMYK vector PDFs, one per treatment. Each holds the horizontal lockup, the vertical lockup, and the mark on separate pages.
+
+| File | Treatment |
 |---|---|
-| Horizontal identity render | ![Identity horizontal](/media-assets/identity-horizontal.png) |
-| Vertical identity render | ![Identity vertical](/media-assets/identity-vertical.png) |
+| `print/logo.pdf` | Default |
+| `print/logo-all-white.pdf` | Knockout |
+| `print/logo-all-black.pdf` | Single-ink |
+| `print/logo-inverse.pdf` | Inverse |
+| `print/logo-on-burgundy.pdf` | On burgundy |
+| `print/logo-on-gold.pdf` | On gold |
 
-Ready-sized profile and share images live in [`/social`](/social) (Facebook, Instagram, LinkedIn / X / TikTok, YouTube, and an Open Graph card). Large press renders are in [`/media-assets`](/media-assets).
+The artwork is outlined vector with no embedded fonts, no raster, and no metadata. Ink builds, minimum sizes, and press notes are in [`print/README.md`](print/README.md).
+
+---
+
+## Social
+
+Pre-sized profile and share images live in [`social/`](social): Facebook at 720px, Instagram at 320px, LinkedIn, X and TikTok at 400px, YouTube at 800px, and an Open Graph card.
+
+Large identity renders at 2000px are generated into `media-assets/` by `./scripts/icongen.sh media`. They are build output, so they are not committed.
 
 ---
 
 ## Colors
 
-The palette is intentionally tight: **burgundy** carries the brand, **gold** elevates it, and a near-black / white pair handles type and surfaces.
+Two groups. Signature colors carry the brand, supportive colors give it room to breathe.
+Full tint ramps and print CMYK builds are in [`brand-colors/README.md`](brand-colors/README.md).
+The tones used in code live in [`brand-colors/palette.scss`](brand-colors/palette.scss) with a
+swatch PNG for each.
+
+### Signature
 
 | Name | Swatch | HEX | Role |
 |---|---|---|---|
-| Burgundy | ![#610D2E](https://www.singlecolorimage.com/get/610D2E/40x40) | `#610D2E` | Primary — wordmark, key shapes |
-| Gold (light) | ![#F4C688](https://www.singlecolorimage.com/get/F4C688/40x40) | `#F4C688` | Top stop of the gold gradient |
-| Gold (deep) | ![#986822](https://www.singlecolorimage.com/get/986822/40x40) | `#986822` | Bottom stop of the gold gradient |
-| Ink | ![#1A1410](https://www.singlecolorimage.com/get/1A1410/40x40) | `#1A1410` | Body text, fine detail |
-| Off White | ![#FAF6EF](https://www.singlecolorimage.com/get/FAF6EF/40x40) | `#FAF6EF` | Warm background |
-| True White | ![#FFFFFF](https://www.singlecolorimage.com/get/FFFFFF/40x40) | `#FFFFFF` | Surfaces, knockout |
+| Dark Wine | ![Dark Wine](brand-colors/dark-wine.png) | `#610D2E` | Primary brand |
+| Warm Sand | ![Warm Sand](brand-colors/warm-sand.png) | `#F4C688` | Top stop of the logo gradient |
+| Antique Bronze | ![Antique Bronze](brand-colors/antique-bronze.png) | `#986822` | Base stop of the logo gradient, accents |
+| Black | ![Black](brand-colors/black.png) | `#000000` | Single-ink artwork |
 
-**Gold is a gradient,** not a flat tone — `#F4C688` at the top falling to `#986822` at the base (vertical). Use the flat stops only when a gradient can't render (single-color print, tiny UI).
+### Supportive
+
+| Name | Swatch | HEX | Role |
+|---|---|---|---|
+| Deep Espresso | ![Deep Espresso](brand-colors/deep-espresso.png) | `#3A2B2B` | Primary text |
+| Muted Sage | ![Muted Sage](brand-colors/muted-sage.png) | `#8A9484` | Soft accent |
+| Soft Ivory | ![Soft Ivory](brand-colors/soft-ivory.png) | `#F5F3EF` | Page background |
+| Stone Gray | ![Stone Gray](brand-colors/stone-gray.png) | `#D8D1C7` | Borders, dividers |
+| Gray | ![Gray](brand-colors/gray.png) | `#666666` | Secondary text |
+| Silver | ![Silver](brand-colors/silver.png) | `#999999` | Metadata, disabled |
+| White | ![White](brand-colors/white.png) | `#FFFFFF` | Surfaces, knockout |
+
+Tints of the wine and sand families ship as `wine-mid`, `wine-tint`, and `sand-tint`.
+
+### The gold gradient
+
+Gold is a gradient between two signature colors, not a flat tone:
 
 ```
-Burgundy   #610D2E
-Gold ↑     #F4C688   (light stop)
-Gold ↓     #986822   (deep stop)
-Ink        #1A1410
-Off White  #FAF6EF
-White      #FFFFFF
+Warm Sand       #F4C688   top
+Antique Bronze  #986822   base
 ```
+
+It runs vertically and belongs to the artwork, so hold it wherever the process allows.
+Flatten to a single stop only where a gradient cannot render, such as single-color print,
+small foil, or embroidery, and never substitute an off-brand gold.
+
+CMYK builds for print are in [`print/README.md`](print/README.md).
 
 ---
 
 ## Type
 
-| Use | Typeface | Notes |
-|---|---|---|
-| Logotype | Engraved Roman serif (Trajan-style caps) | Part of the artwork — do not re-typeset the name |
-| Headlines | [Cinzel](https://fonts.google.com/specimen/Cinzel) | Open-source match to the logotype; all-caps display |
-| Body & UI | [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) | Long-form copy, captions, and labels |
+Both faces are self-hosted as `woff2` in [`typography/`](typography).
 
-Set headlines in Cinzel to echo the wordmark; keep running text in EB Garamond. Reserve all-caps for short display lines only.
+| Use | Typeface | Weights shipped |
+|---|---|---|
+| Logotype | Engraved Roman serif, Trajan-style caps | Part of the artwork. Do not re-typeset the name |
+| Display and headlines | [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) | Medium, Medium Italic, SemiBold, Bold |
+| Body and UI | [Inter](https://fonts.google.com/specimen/Inter) | Regular, Italic, Medium, SemiBold, Bold |
+
+Set headlines in Cormorant Garamond to echo the engraved wordmark. Keep running text and interface copy in Inter. Reserve all-caps for short display lines.
 
 ---
 
@@ -123,17 +156,17 @@ Set headlines in Cinzel to echo the wordmark; keep running text in EB Garamond. 
 
 **Do**
 - Keep clear space around the logo equal to the height of the mark's shortest tower.
-- Place the logo on backgrounds that give it room and contrast; switch to the matching treatment (`inverse`, `all-white`, `on-burgundy`, `on-gold`) as the background demands.
-- Honor the minimum size: ~`24px` tall for the mark on screen, ~`0.5in` for the horizontal lockup in print.
+- Give the logo room and contrast. Switch to the matching treatment (`inverse`, `all-white`, `on-burgundy`, `on-gold`) as the background demands.
+- Honor the minimum size: about `24px` tall for the mark on screen, about `0.5in` for the horizontal lockup in print.
 
 **Don't**
-- Recolor, add effects to, or flatten the gold gradient into an off-brand tone.
+- Recolor the logo, add effects, or flatten the gold gradient into an off-brand tone.
 - Stretch, condense, rotate, or rebuild the lockup, or re-type the name in another font.
-- Crowd the logo, place it on low-contrast backgrounds, or box it in unnecessarily.
+- Crowd the logo, place it on low-contrast backgrounds, or box it in.
 
 **Naming**
-- Full name: **Real Estate & Wealth Building Institute**. Short form: **REWBI**.
-- Use the ampersand (**&**), not the word "and," in the name.
+- Full name: Real Estate & Wealth Building Institute. Short form: REWBI.
+- Use the ampersand, not the word "and."
 
 ---
 
@@ -143,25 +176,28 @@ Set headlines in Cinzel to echo the wordmark; keep running text in EB Garamond. 
 
 ---
 
-## Repository (for maintainers)
+## Repository notes for maintainers
 
-The three files in `src/` are the single source of truth — the only files edited by hand:
+The three files in `src/` are the source of truth. They are the only artwork edited by hand.
 
-- `src/icon.svg` — the skyline mark (non-square, transparent).
-- `src/logo-horizontal.svg` — wide lockup.
-- `src/logo-vertical.svg` — tall lockup.
+- [`src/icon.svg`](src/icon.svg) is the skyline mark, non-square and transparent.
+- [`src/logo-horizontal.svg`](src/logo-horizontal.svg) is the wide lockup.
+- [`src/logo-vertical.svg`](src/logo-vertical.svg) is the tall lockup.
 
-Each treatment keeps its own copies under `src/variants/<name>/` (`all-black`, `all-white`, `inverse`, `on-burgundy`, `on-gold`). Everything under `icons/`, `logos/`, and `media-assets/` is **generated** — don't hand-edit it.
+Recolored copies live under `src/variants/<name>/` for `all-black`, `all-white`, `inverse`, `on-burgundy`, and `on-gold`. The `variants` target regenerates them. Everything under `icons/`, `logos/`, `media-assets/`, and `build_variants/` is generated, so don't hand-edit it.
 
 ```
 src/            source-of-truth SVGs (edit these)
 src/variants/   recolored sources per treatment
-icons/          favicon + square PNGs (16…2048) + svg marks
+icons/          favicon + square PNGs (16 to 2048) + svg marks
 logos/          horizontal & vertical lockups, all treatments
-media-assets/   large identity renders for decks / press
+brand-colors/   palette.scss + one swatch PNG per color
+typography/     self-hosted Cormorant Garamond + Inter woff2
+print/          press-ready CMYK logo PDFs + spec & proof sheets
 social/         pre-sized profile & share images
 build_variants/ per-channel (prod/beta/dev) iOS + Android app-icon sets
-scripts/        the generator (icongen.sh) + helpers
+scripts/        the generator (icongen.sh) + helpers in lib/
+media-assets/   large identity renders, generated and not committed
 ```
 
-To rebuild after editing a source SVG: install `rsvg-convert` and ImageMagick (`optipng` optional; `perl` is also needed for `app-icons`), then run `./scripts/icongen.sh` — or a single target: `icons`, `favicon`, `logos`, `media`, `variants`, or `app-icons`. Run `./scripts/icongen.sh --help` for usage.
+To rebuild after editing a source SVG, install `rsvg-convert` and ImageMagick. `optipng` is optional, and `perl` is needed for `app-icons`. Then run `./scripts/icongen.sh`, or a single target: `icons`, `favicon`, `logos`, `media`, `variants`, `app-icons`, or `all`. Run `./scripts/icongen.sh --help` for usage.
